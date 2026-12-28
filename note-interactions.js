@@ -10,7 +10,10 @@ function readTheme() {
   } catch { mode = 'system' }
 }
 function applyTheme() {
-  document.documentElement.dataset.theme = mode === 'system' ? system.matches ? 'dark' : 'light' : mode
+  const resolved = mode === 'system' ? system.matches ? 'dark' : 'light' : mode
+  document.documentElement.dataset.theme = resolved
+  const themeColor = document.querySelector('meta[name="theme-color"]')
+  if (themeColor) themeColor.setAttribute('content', resolved === 'dark' ? '#0f1115' : '#f6f7f9')
   if (themeSelect) themeSelect.value = mode
 }
 readTheme(); applyTheme()
@@ -26,16 +29,25 @@ system.addEventListener('change', applyTheme)
 window.addEventListener('storage', event => {
   if (event.key === 'site.theme' || event.key === null) { readTheme(); applyTheme() }
 })
+const copyTimers = new WeakMap()
 document.addEventListener('click', async event => {
   const target = event.target
   if (!(target instanceof Element)) return
   if (target.closest('[data-action="print"]')) { window.print(); return }
   const copy = target.closest('[data-action="copy"]')
   if (copy) {
-    const code = copy.closest('.code-block')?.querySelector('code')?.textContent || ''
+    const codeBlock = copy.closest('.code-block')
+    const code = (codeBlock?.querySelector('code') || codeBlock?.querySelector('pre'))?.textContent || ''
+    if (!code) return
     try {
       await navigator.clipboard.writeText(code)
+      clearTimeout(copyTimers.get(copy))
+      copy.textContent = '已复制'
       if (status) status.textContent = '代码已复制'
+      copyTimers.set(copy, setTimeout(() => {
+        copy.textContent = '复制'
+        if (status && status.textContent === '代码已复制') status.textContent = ''
+      }, 1500))
     } catch { window.prompt('请复制代码：', code) }
   }
   if (target instanceof HTMLImageElement && target.classList.contains('prose-img') && target.complete && target.naturalWidth) {

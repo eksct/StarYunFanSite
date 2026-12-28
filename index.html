@@ -23,11 +23,14 @@
       (function () {
         var stored;
         try { stored = localStorage.getItem('site.theme'); } catch (error) {}
-        document.documentElement.dataset.theme = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        var theme = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f1115' : '#f6f7f9');
       })();
     </script>
-    <script type="module" crossorigin src="/StarYunFanSite/assets/index-DOSP_GpM.js"></script>
-    <link rel="stylesheet" crossorigin href="/StarYunFanSite/assets/index-CFGnIcKu.css">
+    <script type="module" crossorigin src="/StarYunFanSite/assets/index-CMyaR606.js"></script>
+    <link rel="stylesheet" crossorigin href="/StarYunFanSite/assets/index-BAPZxgBp.css">
   </head>
   <body>
     <div id="app"></div>

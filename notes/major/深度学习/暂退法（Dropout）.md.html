@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f7f9">
 <title>04.06 暂退法（Dropout） · Seiga</title>
 <meta name="description" content="参考：https://zh-v2.d2l.ai/chapter_multilayer-perceptrons/dropout.html 暂退法： 训练神经网络时，随机“关掉”一部分神经元，迫使模型不要">
 <meta property="og:site_name" content="Seiga"><meta property="og:type" content="article">
 <meta property="og:title" content="04.06 暂退法（Dropout） · Seiga"><meta property="og:description" content="参考：https://zh-v2.d2l.ai/chapter_multilayer-perceptrons/dropout.html 暂退法： 训练神经网络时，随机“关掉”一部分神经元，迫使模型不要">
 <meta property="og:url" content="https://eksct.github.io/StarYunFanSite/notes/major/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E6%9A%82%E9%80%80%E6%B3%95%EF%BC%88Dropout%EF%BC%89.md.html"><meta property="og:image" content="https://eksct.github.io/StarYunFanSite/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://eksct.github.io/StarYunFanSite/notes/major/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E6%9A%82%E9%80%80%E6%B3%95%EF%BC%88Dropout%EF%BC%89.md.html">
-<link rel="icon" href="/StarYunFanSite/favicon.ico"><link rel="stylesheet" href="/StarYunFanSite/assets/index-CFGnIcKu.css">
+<link rel="icon" href="/StarYunFanSite/favicon.ico"><link rel="stylesheet" href="/StarYunFanSite/assets/index-BAPZxgBp.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"04.06 暂退法（Dropout）","description":"参考：https://zh-v2.d2l.ai/chapter_multilayer-perceptrons/dropout.html 暂退法： 训练神经网络时，随机“关掉”一部分神经元，迫使模型不要","datePublished":"2026-09-21","dateModified":"2026-10-28","author":{"@type":"Person","name":"Seiga"},"mainEntityOfPage":"https://eksct.github.io/StarYunFanSite/notes/major/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E6%9A%82%E9%80%80%E6%B3%95%EF%BC%88Dropout%EF%BC%89.md.html"}</script>
-<script>try{var t=localStorage.getItem('site.theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'</script>
+<script>try{var t=localStorage.getItem('site.theme')}catch(e){}var r=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.dataset.theme=r;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',r==='dark'?'#0f1115':'#f6f7f9')</script>
 <script defer src="/StarYunFanSite/note-interactions.js"></script></head><body class="standalone">
 <a class="skip-link" href="#article">跳到正文</a><main class="static-note reading-surface">
 <header class="static-note-header"><nav aria-label="面包屑"><a href="/StarYunFanSite/">Seiga</a> / <a href="/StarYunFanSite/#/notes?c=%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a></nav>
