@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="UTF-8">
     <link rel="icon" href="/StarYunFanSite/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Seiga 的个人站：笔记归档、学习时间线与项目记录。">
-    <meta name="theme-color" content="#f6f7f9">
+    <meta name="theme-color" content="#0f1115">
     <link rel="alternate" type="application/rss+xml" title="Seiga 的笔记" href="https://eksct.github.io/StarYunFanSite/feed.xml">
     <link rel="sitemap" type="application/xml" href="https://eksct.github.io/StarYunFanSite/sitemap.xml">
     <link rel="canonical" href="https://eksct.github.io/StarYunFanSite/">
@@ -19,18 +19,18 @@
     <title>Seiga</title>
     <script  src="/StarYunFanSite/site-recovery.js"></script>
     <script>
-      // 在样式生效前定好主题，避免深色模式下闪一下白屏
+      // 在样式生效前定好主题，默认深色，避免首屏闪烁
       (function () {
         var stored;
         try { stored = localStorage.getItem('site.theme'); } catch (error) {}
-        var theme = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        var theme = stored === 'light' ? 'light' : stored === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : 'dark';
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f1115' : '#f6f7f9');
       })();
     </script>
-    <script type="module" crossorigin src="/StarYunFanSite/assets/index-CMyaR606.js"></script>
-    <link rel="stylesheet" crossorigin href="/StarYunFanSite/assets/index-BAPZxgBp.css">
+    <script type="module" crossorigin src="/StarYunFanSite/assets/index-CCihPsPF.js"></script>
+    <link rel="stylesheet" crossorigin href="/StarYunFanSite/assets/index-C0JIh42K.css">
   </head>
   <body>
     <div id="app"></div>

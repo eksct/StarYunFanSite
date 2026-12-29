@@ -2,12 +2,12 @@
 const status = document.getElementById('interaction-status')
 const system = window.matchMedia('(prefers-color-scheme: dark)')
 const themeSelect = document.querySelector('[data-theme-select]')
-let mode = 'system'
+let mode = 'dark'
 function readTheme() {
   try {
     const stored = localStorage.getItem('site.theme')
-    mode = stored === 'light' || stored === 'dark' ? stored : 'system'
-  } catch { mode = 'system' }
+    mode = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'dark'
+  } catch { mode = 'dark' }
 }
 function applyTheme() {
   const resolved = mode === 'system' ? system.matches ? 'dark' : 'light' : mode
@@ -20,8 +20,7 @@ readTheme(); applyTheme()
 themeSelect?.addEventListener('change', () => {
   mode = themeSelect.value
   try {
-    if (mode === 'system') localStorage.removeItem('site.theme')
-    else localStorage.setItem('site.theme', mode)
+    localStorage.setItem('site.theme', mode)
   } catch { /* The current page still follows the chosen mode. */ }
   applyTheme()
 })

@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light"><head>
+<html lang="zh-CN" data-theme="dark"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6f7f9">
+<meta name="theme-color" content="#0f1115">
 <title>04.06 暂退法（Dropout） · Seiga</title>
 <meta name="description" content="参考：https://zh-v2.d2l.ai/chapter_multilayer-perceptrons/dropout.html 暂退法： 训练神经网络时，随机“关掉”一部分神经元，迫使模型不要">
 <meta property="og:site_name" content="Seiga"><meta property="og:type" content="article">
 <meta property="og:title" content="04.06 暂退法（Dropout） · Seiga"><meta property="og:description" content="参考：https://zh-v2.d2l.ai/chapter_multilayer-perceptrons/dropout.html 暂退法： 训练神经网络时，随机“关掉”一部分神经元，迫使模型不要">
 <meta property="og:url" content="https://eksct.github.io/StarYunFanSite/notes/major/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E6%9A%82%E9%80%80%E6%B3%95%EF%BC%88Dropout%EF%BC%89.md.html"><meta property="og:image" content="https://eksct.github.io/StarYunFanSite/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://eksct.github.io/StarYunFanSite/notes/major/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E6%9A%82%E9%80%80%E6%B3%95%EF%BC%88Dropout%EF%BC%89.md.html">
-<link rel="icon" href="/StarYunFanSite/favicon.ico"><link rel="stylesheet" href="/StarYunFanSite/assets/index-BAPZxgBp.css">
+<link rel="icon" href="/StarYunFanSite/favicon.ico"><link rel="stylesheet" href="/StarYunFanSite/assets/index-C0JIh42K.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"04.06 暂退法（Dropout）","description":"参考：https://zh-v2.d2l.ai/chapter_multilayer-perceptrons/dropout.html 暂退法： 训练神经网络时，随机“关掉”一部分神经元，迫使模型不要","datePublished":"2026-09-21","dateModified":"2026-10-28","author":{"@type":"Person","name":"Seiga"},"mainEntityOfPage":"https://eksct.github.io/StarYunFanSite/notes/major/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E6%9A%82%E9%80%80%E6%B3%95%EF%BC%88Dropout%EF%BC%89.md.html"}</script>
-<script>try{var t=localStorage.getItem('site.theme')}catch(e){}var r=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.dataset.theme=r;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',r==='dark'?'#0f1115':'#f6f7f9')</script>
+<script>try{var t=localStorage.getItem('site.theme')}catch(e){}var r=t==='light'?'light':t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):'dark';document.documentElement.dataset.theme=r;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',r==='dark'?'#0f1115':'#f6f7f9')</script>
 <script defer src="/StarYunFanSite/note-interactions.js"></script></head><body class="standalone">
 <a class="skip-link" href="#article">跳到正文</a><main class="static-note reading-surface">
 <header class="static-note-header"><nav aria-label="面包屑"><a href="/StarYunFanSite/">Seiga</a> / <a href="/StarYunFanSite/#/notes?c=%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a></nav>
 <h1>04.06 暂退法（Dropout）</h1><p class="static-note-meta">深度学习 · 发布 2026-09-21 · 更新 2026-10-28</p>
-<a href="/StarYunFanSite/#/notes/major/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E6%9A%82%E9%80%80%E6%B3%95%EF%BC%88Dropout%EF%BC%89.md">在站内打开</a><div class="static-tools"><label>外观 <select data-theme-select aria-label="外观主题"><option value="system">自动</option><option value="light">浅色</option><option value="dark">深色</option></select></label><button type="button" class="btn" data-action="print">打印 / 保存 PDF</button></div></header>
+<a href="/StarYunFanSite/#/notes/major/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E6%9A%82%E9%80%80%E6%B3%95%EF%BC%88Dropout%EF%BC%89.md">在站内打开</a><div class="static-tools"><label>外观 <select data-theme-select aria-label="外观主题"><option value="dark">深色</option><option value="light">浅色</option><option value="system">自动</option></select></label><button type="button" class="btn" data-action="print">打印 / 保存 PDF</button></div></header>
 <details class="static-toc"><summary>文章大纲</summary><nav aria-label="文章大纲"><ul><li style="padding-inline-start:0rem"><a href="#%E6%9A%82%E9%80%80%E6%B3%95">暂退法：</a></li><li style="padding-inline-start:0rem"><a href="#dropout-%E5%88%B0%E5%BA%95%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88">Dropout 到底做了什么？</a></li><li style="padding-inline-start:0rem"><a href="#p-%E5%BA%94%E8%AF%A5%E6%80%8E%E4%B9%88%E7%90%86%E8%A7%A3">p 应该怎么理解？</a></li><li style="padding-inline-start:0rem"><a href="#dropout-%E7%9A%84%E4%BC%98%E7%82%B9%E4%B8%8E%E5%B1%80%E9%99%90">Dropout 的优点与局限</a></li><li style="padding-inline-start:0.7rem"><a href="#%E4%BC%98%E7%82%B9">优点</a></li><li style="padding-inline-start:0.7rem"><a href="#%E5%B1%80%E9%99%90">局限</a></li><li style="padding-inline-start:0rem"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%99%A4-1-p">为什么除 1-p：</a></li></ul></nav></details>
 <article id="article" tabindex="-1" class="prose"><p>参考：<a href="https://zh-v2.d2l.ai/chapter_multilayer-perceptrons/dropout.html" rel="noopener noreferrer">https://zh-v2.d2l.ai/chapter_multilayer-perceptrons/dropout.html</a></p>
 <h2 id="暂退法">暂退法：</h2>

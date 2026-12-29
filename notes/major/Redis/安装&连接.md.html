@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light"><head>
+<html lang="zh-CN" data-theme="dark"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6f7f9">
+<meta name="theme-color" content="#0f1115">
 <title>安装&amp;连接 · Seiga</title>
 <meta name="description" content="当然可以，以下是优化后的 Redis 安装指南（Markdown 格式），适合用作学习笔记或文档使用： ✅ 方法二：直接安装 Windows 版 Redis 虽然 Redis 官方不支持 Window">
 <meta property="og:site_name" content="Seiga"><meta property="og:type" content="article">
 <meta property="og:title" content="安装&amp;连接 · Seiga"><meta property="og:description" content="当然可以，以下是优化后的 Redis 安装指南（Markdown 格式），适合用作学习笔记或文档使用： ✅ 方法二：直接安装 Windows 版 Redis 虽然 Redis 官方不支持 Window">
 <meta property="og:url" content="https://eksct.github.io/StarYunFanSite/notes/major/Redis/%E5%AE%89%E8%A3%85%26%E8%BF%9E%E6%8E%A5.md.html"><meta property="og:image" content="https://eksct.github.io/StarYunFanSite/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://eksct.github.io/StarYunFanSite/notes/major/Redis/%E5%AE%89%E8%A3%85%26%E8%BF%9E%E6%8E%A5.md.html">
-<link rel="icon" href="/StarYunFanSite/favicon.ico"><link rel="stylesheet" href="/StarYunFanSite/assets/index-BAPZxgBp.css">
+<link rel="icon" href="/StarYunFanSite/favicon.ico"><link rel="stylesheet" href="/StarYunFanSite/assets/index-C0JIh42K.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"安装&连接","description":"当然可以，以下是优化后的 Redis 安装指南（Markdown 格式），适合用作学习笔记或文档使用： ✅ 方法二：直接安装 Windows 版 Redis 虽然 Redis 官方不支持 Window","datePublished":"2025-09-27","dateModified":"2026-09-20","author":{"@type":"Person","name":"Seiga"},"mainEntityOfPage":"https://eksct.github.io/StarYunFanSite/notes/major/Redis/%E5%AE%89%E8%A3%85%26%E8%BF%9E%E6%8E%A5.md.html"}</script>
-<script>try{var t=localStorage.getItem('site.theme')}catch(e){}var r=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.dataset.theme=r;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',r==='dark'?'#0f1115':'#f6f7f9')</script>
+<script>try{var t=localStorage.getItem('site.theme')}catch(e){}var r=t==='light'?'light':t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):'dark';document.documentElement.dataset.theme=r;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',r==='dark'?'#0f1115':'#f6f7f9')</script>
 <script defer src="/StarYunFanSite/note-interactions.js"></script></head><body class="standalone">
 <a class="skip-link" href="#article">跳到正文</a><main class="static-note reading-surface">
 <header class="static-note-header"><nav aria-label="面包屑"><a href="/StarYunFanSite/">Seiga</a> / <a href="/StarYunFanSite/#/notes?c=Redis">Redis</a></nav>
 <h1>安装&amp;连接</h1><p class="static-note-meta">Redis · 发布 2025-09-27 · 更新 2026-09-20</p>
-<a href="/StarYunFanSite/#/notes/major/Redis/%E5%AE%89%E8%A3%85%26%E8%BF%9E%E6%8E%A5.md">在站内打开</a><div class="static-tools"><label>外观 <select data-theme-select aria-label="外观主题"><option value="system">自动</option><option value="light">浅色</option><option value="dark">深色</option></select></label><button type="button" class="btn" data-action="print">打印 / 保存 PDF</button></div></header>
+<a href="/StarYunFanSite/#/notes/major/Redis/%E5%AE%89%E8%A3%85%26%E8%BF%9E%E6%8E%A5.md">在站内打开</a><div class="static-tools"><label>外观 <select data-theme-select aria-label="外观主题"><option value="dark">深色</option><option value="light">浅色</option><option value="system">自动</option></select></label><button type="button" class="btn" data-action="print">打印 / 保存 PDF</button></div></header>
 <details class="static-toc"><summary>文章大纲</summary><nav aria-label="文章大纲"><ul><li style="padding-inline-start:0.7rem"><a href="#-%E6%96%B9%E6%B3%95%E4%BA%8C%E7%9B%B4%E6%8E%A5%E5%AE%89%E8%A3%85-windows-%E7%89%88-redis">✅ 方法二：直接安装 Windows 版 Redis</a></li><li style="padding-inline-start:0rem"><a href="#-linux-%E5%8F%91%E8%A1%8C%E7%89%88%E5%AE%89%E8%A3%85-redis">🐧 Linux 发行版安装 Redis</a></li><li style="padding-inline-start:0.7rem"><a href="#-%E6%96%B9%E6%B3%95%E4%B8%80%E4%BD%BF%E7%94%A8-aptubuntu--debian-%E7%B3%BB%E7%BB%9F">✅ 方法一：使用 APT（Ubuntu / Debian 系统）</a></li><li style="padding-inline-start:0.7rem"><a href="#-%E6%96%B9%E6%B3%95%E4%BA%8C%E4%BD%BF%E7%94%A8-yumcentos--rocky--rhel">✅ 方法二：使用 YUM（CentOS / Rocky / RHEL）</a></li><li style="padding-inline-start:0.7rem"><a href="#-%E6%96%B9%E6%B3%95%E4%B8%89%E6%89%8B%E5%8A%A8%E7%BC%96%E8%AF%91%E5%AE%89%E8%A3%85%E9%80%82%E5%90%88%E6%89%80%E6%9C%89-linux">✅ 方法三：手动编译安装（适合所有 Linux）</a></li><li style="padding-inline-start:0rem"><a href="#-%E4%BD%BF%E7%94%A8-docker-%E5%AE%89%E8%A3%85-redis">🐳 使用 Docker 安装 Redis</a></li><li style="padding-inline-start:0rem"><a href="#-%E5%B8%B8%E8%A7%81-redis-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E8%B7%AF%E5%BE%84">📌 常见 Redis 配置文件路径</a></li></ul></nav></details>
 <article id="article" tabindex="-1" class="prose"><p>当然可以，以下是优化后的 <strong>Redis 安装指南（Markdown 格式）</strong>，适合用作学习笔记或文档使用：</p>
 <hr>
